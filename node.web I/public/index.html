@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Cadastro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+
+    <!-- ===================== SIDEBAR ===================== -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-logo">
+            <div class="logo-icon">
+                <i class="bi bi-people-fill"></i>
+            </div>
+            <div>
+                <div class="logo-text">Sistema de Cadastro</div>
+            </div>
+        </div>
+
+        <div class="sidebar-footer">
+            <div class="user-card">
+                <div class="user-avatar">AD</div>
+                <div>
+                    <div class="user-name">Administrador</div>
+                    <div class="user-role">admin@sistema.com</div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ===================== MAIN ===================== -->
+    <div class="main-wrapper">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <h1>Cadastro de Pessoas</h1>
+                <p>Gerencie todos os seus contatos em um só lugar</p>
+            </div>
+            <div class="topbar-actions">
+                <div class="topbar-btn" title="Notificações">
+                    <i class="bi bi-bell"></i>
+                </div>
+                <div class="topbar-btn" title="Atualizar" onclick="listar()">
+                    <i class="bi bi-arrow-clockwise"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- CONTENT -->
+        <main class="content">
+
+            <!-- STATS -->
+            <div class="stats-grid">
+                <div class="stat-card blue">
+                    <div class="stat-icon"><i class="bi bi-people-fill"></i></div>
+                    <div>
+                        <div class="stat-value" id="statTotal">–</div>
+                        <div class="stat-label">Total de Pessoas</div>
+                    </div>
+                </div>
+                <div class="stat-card green">
+                    <div class="stat-icon"><i class="bi bi-person-check-fill"></i></div>
+                    <div>
+                        <div class="stat-value" id="statAtivos">–</div>
+                        <div class="stat-label">Cadastros Ativos</div>
+                    </div>
+                </div>
+                <!-- Removido o card de Adicionados Hoje -->
+            </div>
+
+            <!-- MAIN CARD -->
+            <div class="main-card">
+                <!-- Header do card -->
+                <div class="card-header-pro">
+                    <div class="card-title-group">
+                        <div class="card-icon"><i class="bi bi-table"></i></div>
+                        <div>
+                            <div class="card-title">Lista de Pessoas</div>
+                            <div class="card-subtitle" id="subtitleCount">Carregando registros...</div>
+                        </div>
+                    </div>
+                    <div class="header-actions">
+                        <div class="search-box">
+                            <i class="bi bi-search"></i>
+                            <input type="text" id="searchInput" placeholder="Buscar pessoa..." oninput="filtrarTabela(this.value)">
+                        </div>
+                        <button class="btn-pro btn-outline-pro" onclick="listar()" title="Atualizar lista">
+                            <i class="bi bi-arrow-clockwise"></i>
+                        </button>
+                        <button class="btn-pro btn-primary-pro" onclick="abrirModalNovo()">
+                            <i class="bi bi-plus-lg"></i>
+                            Nova Pessoa
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tabela -->
+                <div id="tableArea"></div>
+
+                <!-- Footer -->
+                <div class="table-footer" id="tableFooter" style="display:none;">
+                    <span class="badge-count">
+                        <i class="bi bi-database"></i>
+                        <span id="footerCount">0</span> registros
+                    </span>
+                    <span>.<span id="lastUpdate">\</span></span>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- ===================== MODAL: PESSOA ===================== -->
+    <div class="modal-overlay" id="modalPessoa">
+        <div class="modal-box">
+            <div class="modal-head">
+                <div class="modal-head-title">
+                    <div class="modal-head-icon blue" id="modalIcone">
+                        <i class="bi bi-person-plus-fill"></i>
+                    </div>
+                    <div>
+                        <h3 id="modalTitulo">Nova Pessoa</h3>
+                        <p id="modalSubtitulo">Preencha os dados do novo contato</p>
+                    </div>
+                </div>
+                <button class="modal-close" onclick="fecharModalPessoa()">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+
+            <div class="modal-body-pro">
+                <input type="hidden" id="txtid">
+
+                <div class="form-group">
+                    <label>Nome Completo</label>
+                    <div class="input-icon-wrap">
+                        <i class="bi bi-person input-icon"></i>
+                        <input type="text" class="input-pro" id="txtnome" placeholder="Ex: João da Silva">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Telefone</label>
+                    <div class="input-icon-wrap">
+                        <i class="bi bi-telephone input-icon"></i>
+                        <input type="text" class="input-pro" id="txttelefone" placeholder="(00) 00000-0000">
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-bottom:0;">
+                    <label>E-mail</label>
+                    <div class="input-icon-wrap">
+                        <i class="bi bi-envelope input-icon"></i>
+                        <input type="email" class="input-pro" id="txtemail" placeholder="email@exemplo.com">
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-foot">
+                <button class="btn-pro btn-outline-pro" onclick="fecharModalPessoa()">
+                    <i class="bi bi-x-circle"></i>
+                    Cancelar
+                </button>
+                <button class="btn-pro btn-primary-pro" onclick="salvar()">
+                    <i class="bi bi-check-circle-fill"></i>
+                    Salvar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== MODAL: EXCLUIR ===================== -->
+    <div class="modal-overlay" id="modalExcluir">
+        <div class="modal-box" style="max-width:380px;">
+            <div class="modal-head">
+                <div class="modal-head-title">
+                    <div class="modal-head-icon red">
+                        <i class="bi bi-trash3-fill"></i>
+                    </div>
+                    <div>
+                        <h3>Confirmar exclusão</h3>
+                        <p>Esta ação não pode ser desfeita</p>
+                    </div>
+                </div>
+                <button class="modal-close" onclick="fecharModalExcluir()">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+
+            <div class="confirm-body">
+                <div class="confirm-icon">
+                    <i class="bi bi-exclamation-triangle-fill"></i>
+                </div>
+                <h4>Tem certeza?</h4>
+                <p>Você está prestes a excluir permanentemente o registro:</p>
+                <span class="confirm-name" id="nomeExcluir">–</span>
+            </div>
+
+            <div class="modal-foot-center">
+                <button class="btn-pro btn-outline-pro" onclick="fecharModalExcluir()">
+                    <i class="bi bi-x-circle"></i>
+                    Cancelar
+                </button>
+                <button class="btn-danger-pro" onclick="confirmarExclusao()">
+                    <i class="bi bi-trash3"></i>
+                    Excluir
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== TOAST STACK ===================== -->
+    <div class="toast-stack" id="toastStack"></div>
+
+    <script src="index.js"></script>
+</body>
+
+</html>
